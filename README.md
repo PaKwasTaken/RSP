@@ -2,7 +2,9 @@
 [RSP] - Random Super Powers - Plugin for Counter-Strike: Source.
 Copyright © 2026 PaK. All rights reserved.
 Randomly gives each player an unique super power at the beginning of each round.
-Version 8.1.13
+Some powers have their own value that is also random.
+Some powers require manual activation by command "rsp_useskill" just "bind "x" "rsp_useskill"
+Version 4.3.133
 
 Current active super power pool:
 01. Adrenaline - Each hit steals x0.10 of the enemy's movement speed.

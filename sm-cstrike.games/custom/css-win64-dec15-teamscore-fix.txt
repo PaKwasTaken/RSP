@@ -1,0 +1,17 @@
+"Games"
+{
+    "cstrike"
+    {
+        "Offsets"
+        {
+            "CTTeamScoreOffset"
+            {
+                "windows64" "315"
+            }
+            "TTeamScoreOffset"
+            {
+                "windows64" "460"
+            }
+        }
+    }
+}

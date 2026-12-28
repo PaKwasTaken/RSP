@@ -1249,7 +1249,7 @@ static const char g_sPowerListDescriptions[RSP_PowerCount][256] =
     "Aktywuj, aby włączyć lub wyłączyć widok trzecioosobowy.",
     "Wybierz przeciwnika który będzie odpychany do tyłu podczas strzelania wpisując na czacie /1, /2 itd.",
     "Trafienie ma 50% szansy na wyrzucenie losowego granatu przeciwnika, który detonuje.",
-    "Wybierz przeciwnika, aby zmniejszyć szybkość przeładowywania jego broni o 75%, wpisując na czacie /1, /2 itd.",
+    "Wybierz przeciwnika, aby zmniejszyć szybkość przeładowywania jego broni o 50%, wpisując na czacie /1, /2 itd.",
     "Rzucone przez Ciebie granaty HE i Flash teleportują się pod nogi losowego przeciwnika.",
 };
 
@@ -1513,7 +1513,7 @@ static const char g_sPowerDescriptions[RSP_PowerCount][256] =
     "Aktywuj, aby włączyć lub wyłączyć widok trzecioosobowy.",
     "Wybierz przeciwnika który będzie odpychany do tyłu podczas strzelania wpisując na czacie /1, /2 itd.",
     "Trafienie ma 50% szansy na wyrzucenie losowego granatu przeciwnika, który detonuje.",
-    "Wybierz przeciwnika, aby zmniejszyć szybkość przeładowywania jego broni o 75%, wpisując na czacie /1, /2 itd.",
+    "Wybierz przeciwnika, aby zmniejszyć szybkość przeładowywania jego broni o 50%, wpisując na czacie /1, /2 itd.",
     "Rzucone przez Ciebie granaty HE i Flash teleportują się pod nogi losowego przeciwnika.",
 };
 
@@ -45819,4 +45819,4 @@ bool IsValidPlayingClient(int client)
 // 4.3.138: Adds a private Polish/English victim notice and the standard selection cue when Jetkick successfully marks an enemy; the selected player is told that firing will knock them backward. Removes the unused RSP_PICKPOCKET_CHANCE_MAX constant. Static audit confirms unique function definitions, no unreferenced global state, consistent 128-entry power metadata arrays for 127 selectable powers plus None, and a byte-identical ResetClientData(). No Jetkick impulse values or target-selection behavior changed.
 // 4.3.139: Updates the detailed Polish/English rsp_powerslist wording to the supplied 125-power catalog while preserving all implemented powers and their verified values. Corrects the supplied Explosive Ammo radius from 350u to the actual 300u; the 1000 HP Friendly Fire healing cap is already appended by the powerslist command. Death Bomb retains magnitude 200/radius 700u without extra wording, Tripwire is described as a laser between two walls, and Watchmaker documents both de_ and cs_ team time adjustments. Keeps accurate Mag Cleaner held-firearm/primary/pistol fallback and Zone Reaper's map-specific available site numbering. Jammer, Courier, Jetkick victim notification and all gameplay mechanics remain unchanged; ResetClientData() remains byte-identical.
 // 4.3.140: Fixes the Tripwire activation compile error by moving the localized language flag declaration before the success/failure branch so it remains in scope for both result messages. No gameplay mechanics or ResetClientData() logic are changed.
-// 4.3.141: Fixes Tracker transmission so the marked enemy cannot see their own trail. Reduces Jammer from a 75% reload-speed reduction to 50% by doubling reload deadlines instead of quadrupling them. Removes custom weapon, viewmodel and player playback-rate edits because they do not control CS:S reload gesture-layer animation reliably; Fast Reload and Jammer still modify native reload timing clocks. Removes the redundant smokegrenade_projectile classname recovery scan from the smoke detonation handler; Toxic/Healing Smoke continue to use spawn-tracked metadata and the recent owner snapshot. ResetClientData() remains byte-identical.
+// 4.3.141: Fixes Tracker transmission so the marked enemy cannot see their own trail. Reduces Jammer from a 75% reload-speed reduction to 50% in every Polish/English player-facing description by doubling reload deadlines instead of quadrupling them. Removes custom weapon, viewmodel and player playback-rate edits because they do not control CS:S reload gesture-layer animation reliably; Fast Reload and Jammer still modify native reload timing clocks. Removes the redundant smokegrenade_projectile classname recovery scan from the smoke detonation handler; Toxic/Healing Smoke continue to use spawn-tracked metadata and the recent owner snapshot. ResetClientData() remains byte-identical.

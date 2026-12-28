@@ -3690,6 +3690,11 @@ bool FindCourierGrenadeDropPosition(int target, float destination[3])
             candidate[1] = targetOrigin[1] + directions[direction][1] * radii[radiusIndex];
             candidate[2] = targetOrigin[2] + 4.0;
 
+            if (TR_PointOutsideWorld(candidate))
+            {
+                continue;
+            }
+
             TR_TraceHullFilter(candidate, candidate, hullMins, hullMaxs, MASK_SOLID,
                 TraceFilter_MinerGround, target);
             if (!TR_StartSolid() && !TR_AllSolid())

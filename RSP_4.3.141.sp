@@ -2134,17 +2134,6 @@ float g_fSapperViewModelOriginalRate[MAXPLAYERS + 1];
 bool g_bSapperPlayerRateSaved[MAXPLAYERS + 1];
 float g_fSapperPlayerOriginalRate[MAXPLAYERS + 1];
 
-// Legacy Fast Reload animation-state slots are retained only for immutable ResetClientData()
-// compatibility. Fast Reload and Jammer now adjust gameplay reload clocks without changing playback rates.
-int g_iFastReloadWeaponRef[MAXPLAYERS + 1];
-int g_iFastReloadViewModelRef[MAXPLAYERS + 1];
-bool g_bFastReloadWeaponRateSaved[MAXPLAYERS + 1];
-bool g_bFastReloadViewModelRateSaved[MAXPLAYERS + 1];
-bool g_bFastReloadPlayerRateSaved[MAXPLAYERS + 1];
-float g_fFastReloadWeaponOriginalRate[MAXPLAYERS + 1];
-float g_fFastReloadViewModelOriginalRate[MAXPLAYERS + 1];
-float g_fFastReloadPlayerOriginalRate[MAXPLAYERS + 1];
-float g_fFastReloadAnimationUntil[MAXPLAYERS + 1];
 int g_iCutterPendingAttackerUserId[MAXPLAYERS + 1];
 int g_iCutterPendingRound[MAXPLAYERS + 1];
 bool g_bCutterTraceDamagePrepared[MAXPLAYERS + 1];
@@ -22164,18 +22153,8 @@ void RestoreFastReloadAnimation(int client)
         return;
     }
 
-    // Legacy state cleanup only. Reload animation playback-rate overrides were
-    // removed because the player's base m_flPlaybackRate does not control the
-    // separate CS:S ATTACK_AND_RELOAD gesture layer. Native visuals stay untouched.
-    g_iFastReloadWeaponRef[client] = INVALID_ENT_REFERENCE;
-    g_iFastReloadViewModelRef[client] = INVALID_ENT_REFERENCE;
-    g_bFastReloadWeaponRateSaved[client] = false;
-    g_bFastReloadViewModelRateSaved[client] = false;
-    g_bFastReloadPlayerRateSaved[client] = false;
-    g_fFastReloadWeaponOriginalRate[client] = 1.0;
-    g_fFastReloadViewModelOriginalRate[client] = 1.0;
-    g_fFastReloadPlayerOriginalRate[client] = 1.0;
-    g_fFastReloadAnimationUntil[client] = 0.0;
+    // Intentional compatibility shim: ResetClientData() is immutable, but RSP
+    // no longer modifies reload animation playback rates, so nothing needs restoring.
 }
 
 void ScaleReloadClock(int entity, const char[] property, float now, float timeFactor)
@@ -45819,4 +45798,4 @@ bool IsValidPlayingClient(int client)
 // 4.3.138: Adds a private Polish/English victim notice and the standard selection cue when Jetkick successfully marks an enemy; the selected player is told that firing will knock them backward. Removes the unused RSP_PICKPOCKET_CHANCE_MAX constant. Static audit confirms unique function definitions, no unreferenced global state, consistent 128-entry power metadata arrays for 127 selectable powers plus None, and a byte-identical ResetClientData(). No Jetkick impulse values or target-selection behavior changed.
 // 4.3.139: Updates the detailed Polish/English rsp_powerslist wording to the supplied 125-power catalog while preserving all implemented powers and their verified values. Corrects the supplied Explosive Ammo radius from 350u to the actual 300u; the 1000 HP Friendly Fire healing cap is already appended by the powerslist command. Death Bomb retains magnitude 200/radius 700u without extra wording, Tripwire is described as a laser between two walls, and Watchmaker documents both de_ and cs_ team time adjustments. Keeps accurate Mag Cleaner held-firearm/primary/pistol fallback and Zone Reaper's map-specific available site numbering. Jammer, Courier, Jetkick victim notification and all gameplay mechanics remain unchanged; ResetClientData() remains byte-identical.
 // 4.3.140: Fixes the Tripwire activation compile error by moving the localized language flag declaration before the success/failure branch so it remains in scope for both result messages. No gameplay mechanics or ResetClientData() logic are changed.
-// 4.3.141: Fixes Tracker transmission so the marked enemy cannot see their own trail. Reduces Jammer from a 75% reload-speed reduction to 50% in every Polish/English player-facing description by doubling reload deadlines instead of quadrupling them. Removes custom weapon, viewmodel and player playback-rate edits because they do not control CS:S reload gesture-layer animation reliably; Fast Reload and Jammer still modify native reload timing clocks. Removes the redundant smokegrenade_projectile classname recovery scan from the smoke detonation handler; Toxic/Healing Smoke continue to use spawn-tracked metadata and the recent owner snapshot. ResetClientData() remains byte-identical.
+// 4.3.141: Fixes Tracker transmission so the marked enemy cannot see their own trail. Reduces Jammer from a 75% reload-speed reduction to 50% in every Polish/English player-facing description by doubling reload deadlines instead of quadrupling them. Removes custom weapon, viewmodel and player playback-rate edits because they do not control CS:S reload gesture-layer animation reliably; removes their now-unused state arrays while preserving the immutable ResetClientData() call through a harmless compatibility shim. Fast Reload and Jammer still modify native reload timing clocks. Removes the redundant smokegrenade_projectile classname recovery scan from the smoke detonation handler; Toxic/Healing Smoke continue to use spawn-tracked metadata and the recent owner snapshot. ResetClientData() remains byte-identical.

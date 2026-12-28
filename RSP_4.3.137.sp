@@ -3089,6 +3089,9 @@ public void OnClientDisconnect(int client)
     // Capture every renewable /1 effect owner before Tracker entities are destroyed.
     // A selected target leaving the server is treated exactly like that target dying.
     QueueTargetSelectionAfterEffectTargetRemoval(client, departingUserId);
+    // Clear victim-owned Jammer state after replacement owners have been captured.
+    // This prevents a reconnecting player from inheriting the departing slot's reload slowdown.
+    ClearJammerReloadEffect(client);
     ClearTrackerTrailsForTarget(departingUserId);
     ClearLaserBallProjectilesForOwner(departingUserId);
     ClearSoulThrowerProjectilesForOwner(departingUserId);
